@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Message for Vano Gian ڤانۆ گیان ✨</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: #111111; /* Dark room start */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body.light-on {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+  }
+
+  #card {
+    width: 90%;
+    max-width: 400px;
+    background: #1e1e1e;
+    border-radius: 30px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+    transition: all 0.8s ease;
+    border: 2px solid #2d2d2d;
+  }
+
+  #card.light-on {
+    background: rgba(255, 255, 255, 0.93);
+    box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3);
+    border: 2px solid rgba(255, 182, 193, 0.5);
+  }
+
+  /* --- Classic Bulb Styling --- */
+  .bulb-container {
+    margin: 15px auto 25px auto;
+    width: 100px;
+    height: 120px;
+    position: relative;
+  }
+
+  .classic-bulb {
+    width: 100%;
+    height: 100%;
+  }
+
+  .bulb-glass {
+    fill: #333333;
+    stroke: #555555;
+    stroke-width: 3;
+    transition: all 0.6s ease;
+  }
+
+  .bulb-filament {
+    stroke: #444444;
+    stroke-width: 2;
+    fill: none;
+    transition: all 0.4s ease;
+  }
+
+  .bulb-base {
+    fill: #555555;
+    stroke: #333333;
+    stroke-width: 2;
+  }
+
+  /* Glow effects when light turns on */
+  .light-on .bulb-glass {
+    fill: #ffd700; /* Yellow bulb fill */
+    stroke: #ff9900;
+    filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.9));
+  }
+
+  .light-on .bulb-filament {
+    stroke: #ffffff;
+    filter: drop-shadow(0 0 4px #fff);
+  }
+
+  #message-board {
+    font-size: 21px;
+    font-weight: 700;
+    color: #cccccc;
+    line-height: 1.5;
+    margin-bottom: 35px;
+    transition: color 0.5s ease;
+    word-wrap: break-word;
+  }
+
+  #message-board.light-on {
+    color: #ff4d79;
+  }
+
+  .btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 110px;
+  }
+
+  .row-layout {
+    flex-direction: row !important;
+    justify-content: space-around;
+  }
+
+  .btn {
+    padding: 15px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+    width: 85%;
+  }
+
+  .btn-small {
+    width: auto !important;
+    padding: 14px 35px;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 6px 20px rgba(255, 77, 121, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 10px 25px rgba(255, 77, 121, 0.6); }
+    100% { transform: scale(1); box-shadow: 0 6px 20px rgba(255, 77, 121, 0.4); }
+  }
+
+  .positive {
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    color: white;
+    animation: pulse 2s infinite ease-in-out;
+  }
+
+  .neutral {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    color: white;
+  }
+
+  .negative {
+    background: linear-gradient(135deg, #93a5cf 0%, #e4ecee 100%);
+    color: #333;
+    position: absolute;
+    z-index: 15;
+    transition: left 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .floating-emoji {
+    position: absolute;
+    font-size: 35px;
+    pointer-events: none;
+    z-index: 100;
+    animation: floatUp 0.8s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.6); }
+  }
+
+  #flower-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .flower {
+    position: absolute;
+    top: -50px;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  .final-name {
+    font-size: 45px;
+    font-weight: 900;
+    color: #ff3366;
+    text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
+    display: block;
+    margin-top: 15px;
+    animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Music Vector Element -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="flower-container"></div>
+
+<div id="card">
+  <!-- Vector Classic Bulb -->
+  <div class="bulb-container">
+    <svg class="classic-bulb" viewBox="0 0 100 100">
+      <!-- Bulb Filament -->
+      <path class="bulb-filament" d="M 42 65 L 42 45 L 47 38 L 53 38 L 58 45 L 58 65" />
+      <!-- Main Glass Shape -->
+      <path class="bulb-glass" d="M 32 45 C 32 25, 68 25, 68 45 C 68 58, 59 62, 59 72 L 41 72 C 41 62, 32 58, 32 45 Z" />
+      <!-- Metallic Base segments -->
+      <rect class="bulb-base" x="43" y="72" width="14" height="6" rx="1" />
+      <rect class="bulb-base" x="45" y="78" width="10" height="5" rx="1" />
+      <path class="bulb-base" d="M 47 83 L 53 83 L 50 86 Z" />
+    </svg>
+  </div>
+
+  <div id="message-board">
+    It's dark in here... 🌑<br><br>Vano Gian ڤانۆ گیان, hit the switch to turn on the classic bulb!
+  </div>
+
+  <div class="btn-container row-layout" id="action-area">
+    <button class="btn btn-small" style="background: #2ecc71; color: white;" onclick="turnOnLight()">ON 💡</button>
+    <button class="btn btn-small" style="background: #e74c3c; color: white;" onclick="turnOffLight()">OFF 🕶️</button>
+  </div>
+</div>
+
+<script>
+  const msgBoard = document.getElementById('message-board');
+  const actionArea = document.getElementById('action-area');
+  const card = document.getElementById('card');
+  const music = document.getElementById('bgMusic');
+
+  // Trigger media element context correctly under mobile safari/chrome restrictions
+  function startMusic() {
+    if (music.paused) {
+      music.volume = 0.35;
+      music.play().catch(err => console.log("Audio handoff optimized."));
+    }
+  }
+
+  function turnOnLight() {
+    startMusic();
+    
+    // Activate CSS modifications across layout tree
+    document.body.classList.add('light-on');
+    card.classList.add('light-on');
+    msgBoard.classList.add('light-on');
+
+    msgBoard.innerHTML = "💡 BOOM! Light restored! 💡<br><br>Let's check out what Halkawt sent over.";
+    actionArea.classList.remove('row-layout');
+    actionArea.innerHTML = `<button class="btn positive" style="width: 80%;" onclick="nextStep(1)">Continue ✨</button>`;
+  }
+
+  function turnOffLight() {
+    startMusic();
+    alert("It's already pitch black, Vano Gian ڤانۆ گیان! Turn the bulb ON! 😂🤦‍♀️");
+  }
+
+  function nextStep(step) {
+    startMusic(); 
+
+    if (step === 1) {
+      // Remove the classic bulb visual helper to focus purely on interaction layout
+      document.querySelector('.bulb-container').style.display = 'none';
+      
+      actionArea.classList.add('row-layout');
+      msgBoard.innerHTML = "Halkawt wants to inform you about something important... <br><br>Do you want to proceed, Vano Gian ڤانۆ گیان?";
+      actionArea.innerHTML = `
+        <button class="btn positive btn-small" id="yesBtn" onclick="nextStep(2)">Yes</button>
+        <button class="btn negative btn-small" id="noBtn">No</button>
+      `;
+
+      // Assign multi-interaction runaway configurations to runtime elements
+      const targetNoBtn = document.getElementById('noBtn');
+      targetNoBtn.addEventListener('touchstart', function(e) { e.preventDefault(); runAway(this); });
+      targetNoBtn.addEventListener('mouseover', function() { runAway(this); });
+      targetNoBtn.addEventListener('click', function(e) { e.preventDefault(); runAway(this); });
+    }
+    else if (step === 2) {
+      actionArea.classList.remove('row-layout');
+      msgBoard.innerHTML = "⚠️ SECURITY CHECK ⚠️<br><br>Please confirm your official identity to unlock the message:";
+      actionArea.innerHTML = `
+        <button class="btn positive" onclick="nextStep(3)">The Most Awesome Vano Gian ڤانۆ گیان 👑</button>
+        <button class="btn neutral" onclick="chosePotato()">A Lazy Potato 🥔</button>
+      `;
+    } 
+    else if (step === 3) {
+      msgBoard.innerHTML = "Excellent. One last legal requirement... Do you promise to give Halkawt 100% of your Eid chocolates?";
+      actionArea.innerHTML = `
+        <button class="btn positive" onclick="nextStep(4)">Yes, absolutely! 🍫</button>
+        <button class="btn" id="trickBtn" style="background:#93a5cf; color:#333;" ontouchstart="trickButton(event)" onmouseover="trickButton(event)">No way! 🙅‍♀️</button>
+      `;
+    }
+    else if (step === 4) {
+      msgBoard.innerHTML = "Vibe check completely passed! 😂<br><br>You know you are the best Vano Gian ڤانۆ گیان, so Eid Mubarak to you and your family! 🌙✨";
+      actionArea.innerHTML = `<button class="btn positive" style="width: 80%;" onclick="nextStep(5)">Continue 🎁</button>`;
+    } 
+    else if (step === 5) {
+      card.style.background = 'rgba(255, 255, 255, 0.4)';
+      card.style.border = 'none';
+      card.style.boxShadow = 'none';
+      
+      msgBoard.innerHTML = `Halkawt wishes you an amazing Eid!<br><span class="final-name">🌸 Vano Gian ڤانۆ گیان 🌸</span>`;
+      actionArea.innerHTML = ''; 
+      
+      setInterval(createFlower, 150);
+    }
+  }
+
+  function runAway(btn) {
+    const rect = btn.getBoundingClientRect();
+    spawnEmoji(rect.left + rect.width/2, rect.top, '😡');
+    spawnEmoji(rect.left + Math.random()*rect.width, rect.top - 20, '🤬');
+
+    const padding = 20;
+    const maxLeft = window.innerWidth - btn.offsetWidth - padding;
+    const maxTop = window.innerHeight - btn.offsetHeight - padding;
+
+    const randomLeft = Math.max(padding, Math.floor(Math.random() * maxLeft));
+    const randomTop = Math.max(padding, Math.floor(Math.random() * maxTop));
+
+    btn.style.position = 'fixed';
+    btn.style.left = randomLeft + 'px';
+    btn.style.top = randomTop + 'px';
+  }
+
+  function spawnEmoji(x, y, character) {
+    const emoji = document.createElement('div');
+    emoji.innerText = character;
+    emoji.className = 'floating-emoji';
+    emoji.style.left = x + 'px';
+    emoji.style.top = y + 'px';
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 800);
+  }
+
+  function chosePotato() {
+    alert("❌ Error: Core diagnostics prove you are way too awesome to be a potato! Access granted anyway.");
+    nextStep(3);
+  }
+
+  function trickButton(e) {
+    if(e) e.preventDefault();
+    const trickBtn = document.getElementById('trickBtn');
+    trickBtn.innerText = "Yes, take them all! 😋";
+    trickBtn.style.background = "linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%)";
+    trickBtn.style.color = "white";
+    
+    trickBtn.ontouchstart = () => nextStep(4);
+    trickBtn.onmouseover = () => nextStep(4);
+    trickBtn.onclick = () => nextStep(4);
+  }
+
+  function createFlower() {
+    const container = document.getElementById('flower-container');
+    const flower = document.createElement('div');
+    const flowerTypes = ['🌸', '🌹', '🌺', '🌼', '🌷', '💮'];
+    
+    flower.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+    flower.className = 'flower';
+    
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+    flower.style.fontSize = (Math.random() * 20 + 20) + 'px';
+    
+    container.appendChild(flower);
+    setTimeout(() => { flower.remove(); }, 5000);
+  }
+</script>
+
+</body>
+</html>
